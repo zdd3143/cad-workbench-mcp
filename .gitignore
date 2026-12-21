@@ -1,0 +1,26 @@
+# Allow only project source, documentation and one CI workflow.
+/*
+!/.gitignore
+!/.gitattributes
+!/pyproject.toml
+!/LICENSE
+!/README.md
+!/README.zh-CN.md
+!/SECURITY.md
+!/CONTRIBUTING.md
+!/src/
+/src/*
+!/src/cad_workbench/
+/src/cad_workbench/*
+!/src/cad_workbench/*.py
+!/docs/
+/docs/*
+!/docs/*.md
+!/tests/
+/tests/*
+!/tests/*.py
+!/.github/
+/.github/*
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/ci.yml

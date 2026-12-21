@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27", "editables>=0.5"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cad-workbench-mcp"
+version = "0.1.0"
+description = "Local CAD tools for MCP clients, with guarded DXF edits and optional DWG conversion"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+keywords = ["cad", "dxf", "mcp", "ezdxf", "dwg"]
+dependencies = [
+    "mcp>=1.24,<2", "ezdxf>=1.4.2,<2", "shapely>=2.0,<3", "networkx>=3,<4",
+    "kiwisolver>=1.4.7,<2", "pymupdf>=1.26,<2", "rapidfuzz>=3.9,<5", "pillow>=11.2",
+]
+
+[project.optional-dependencies]
+desktop = ["PySide6-Essentials>=6.8,<7"]
+test = ["pytest>=8,<10", "ruff>=0.12"]
+
+[project.scripts]
+cad-workbench-mcp = "cad_workbench.server:main"
+
+[project.gui-scripts]
+cad-workbench = "cad_workbench.simple_ui:launch"
+cad-workbench-chat = "cad_workbench.chat_trial:launch"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cad_workbench"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src/cad_workbench/*.py", "/docs/*.md", "/tests/*.py", "/README*.md", "/LICENSE", "/SECURITY.md", "/pyproject.toml"]
+
+[tool.ruff]
+line-length = 104
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
